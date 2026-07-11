@@ -21,7 +21,7 @@ export default function EditMeetingModal({ meeting, onClose }: Props) {
   const updateMutation = useMutation({
     mutationFn: () => updateMeeting(meeting.id, {
       title,
-      participants: participants.map(name => ({ name }))
+      participants: participants.map(name => ({ name } as any))
     }),
     onSuccess: () => {
       toast.success("Meeting updated successfully");
