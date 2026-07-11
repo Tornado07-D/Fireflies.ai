@@ -9,6 +9,7 @@ import { searchMeetings } from "@/services/api";
 import { useQuery } from "@tanstack/react-query";
 import { formatDate } from "@/lib/utils";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function TopNav() {
   const [showNotifications, setShowNotifications] = useState(false);
@@ -173,6 +174,27 @@ export default function TopNav() {
               <Bell size={18} />
               <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full border border-white"></span>
             </button>
+            <AnimatePresence>
+              {showNotifications && (
+                <motion.div 
+                  initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                  className="absolute right-6 top-[60px] mt-1 w-72 bg-white dark:bg-[#1A1F2C] border border-slate-200 dark:border-slate-800 rounded-xl shadow-lg z-50 overflow-hidden"
+                >
+                  <div className="p-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
+                    <h3 className="font-semibold text-slate-800 dark:text-slate-200">Notifications</h3>
+                  </div>
+                  <div className="p-8 flex flex-col items-center justify-center text-center">
+                    <div className="w-12 h-12 bg-slate-50 dark:bg-slate-800 rounded-full flex items-center justify-center mb-3">
+                      <Bell className="text-slate-400" size={24} />
+                    </div>
+                    <p className="text-slate-800 dark:text-slate-200 font-medium">You're all caught up!</p>
+                    <p className="text-slate-500 text-sm mt-1">No new notifications.</p>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
             <button 
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
               className="p-1.5 hover:bg-slate-100 dark:hover:bg-[#222836] rounded text-slate-600 dark:text-slate-400 transition-colors ml-1"
