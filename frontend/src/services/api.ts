@@ -1,8 +1,9 @@
 import axios from 'axios';
 import { Meeting, MeetingDetail, ActionItem } from '@/types';
+import { getApiBaseUrl } from '@/lib/config';
 
 const api = axios.create({
-  baseURL: 'http://localhost:8000/api', // default FastAPI port
+  baseURL: `${getApiBaseUrl()}/api`,
 });
 
 export interface MeetingFilters {
@@ -58,4 +59,15 @@ export const updateMeeting = async (id: string, update: Partial<MeetingDetail>):
 
 export const deleteMeeting = async (id: string): Promise<void> => {
   await api.delete(`/meetings/${id}`);
+};
+
+export const createActionItem = async (meetingId: string, item: Partial<ActionItem>): Promise<ActionItem> => {
+  const { data } = await api.post('/action-items', item, {
+    params: { meeting_id: meetingId }
+  });
+  return data;
+};
+
+export const deleteActionItem = async (id: string): Promise<void> => {
+  await api.delete(`/action-items/${id}`);
 };
