@@ -78,9 +78,9 @@ export default function UploadsPage() {
     const isMedia = ['mp3', 'wav', 'mp4'].includes(ext || '');
 
     if (isMedia) {
-      toast.info("Media processing is currently in development. Coming soon!", {
+      toast.info("We are building it currently thankyou for patience and kindky upload .txt , .vtt or json files", {
         position: 'top-center',
-        duration: 4000
+        duration: 5000
       });
       return;
     }

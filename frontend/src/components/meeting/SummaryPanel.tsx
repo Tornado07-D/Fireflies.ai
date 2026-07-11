@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { updateActionItem, createActionItem, deleteActionItem } from "@/services/api";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { getApiBaseUrl } from "@/lib/config";
 
 interface Props {
   meeting: MeetingDetail;
@@ -125,7 +126,7 @@ export default function SummaryPanel({ meeting }: Props) {
     setIsChatting(true);
     
     try {
-      const res = await fetch(`http://localhost:8000/api/meetings/${meeting.id}/chat`, {
+      const res = await fetch(`${getApiBaseUrl()}/api/meetings/${meeting.id}/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ query: userQ })

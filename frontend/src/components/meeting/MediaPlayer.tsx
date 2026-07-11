@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Play, Pause, SkipBack, SkipForward, Volume2, Settings } from "lucide-react";
 import { formatTime } from "@/lib/utils";
+import { getAudioUrl } from "@/lib/config";
 
 interface Props {
   meetingId: string;
@@ -91,7 +92,7 @@ export default function MediaPlayer({ meetingId, duration, currentTime, onTimeUp
       {/* Hidden Audio Element */}
       <audio 
         ref={audioRef}
-        src={`http://localhost:8000/audio/${meetingId}.mp3`}
+        src={getAudioUrl(meetingId)}
         onError={(e) => {
           const target = e.target as HTMLAudioElement;
           if (target.src !== "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3") {

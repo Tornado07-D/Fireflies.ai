@@ -5,6 +5,7 @@ import { X, Sparkles, Upload, FileText, CheckCircle2, Loader2 } from "lucide-rea
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import axios from "axios";
+import { getApiBaseUrl } from "@/lib/config";
 
 interface Props {
   onClose: () => void;
@@ -36,7 +37,7 @@ export default function CreateMeetingModal({ onClose }: Props) {
 
     try {
       // Actually hit the backend to create the structured data
-      const res = await axios.post("http://localhost:8000/api/meetings/process", {
+      const res = await axios.post(`${getApiBaseUrl()}/api/meetings/process`, {
         raw_text: transcriptText
       });
       

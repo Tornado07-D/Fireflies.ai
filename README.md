@@ -157,7 +157,6 @@ erDiagram
     MEETINGS ||--o{ ACTION_ITEMS : "has many"
     MEETINGS ||--o{ TOPICS : "has many"
 ```
-
 ## 🚀 Getting Started
 
 Follow these instructions to get a copy of the project up and running on your local machine for development and testing purposes.

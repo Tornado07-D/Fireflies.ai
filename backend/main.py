@@ -100,7 +100,7 @@ def process_transcript(upload: schemas.RawTranscriptUpload, db: Session = Depend
     
     if use_gemini:
         try:
-            model = genai.GenerativeModel('gemini-pro')
+            model = genai.GenerativeModel('gemini-1.5-flash', generation_config={"response_mime_type": "application/json"})
             prompt = f"""
 You are an expert AI meeting assistant. Analyze the following meeting transcript.
 Respond ONLY in valid JSON format with the following structure:
@@ -238,7 +238,7 @@ def ask_meeting_question(meeting_id: str, req: ChatRequest, db: Session = Depend
             # Combine transcript segments into a single text
             transcript_text = "\n".join([f"[{s.timestamp_label}] {s.speaker}: {s.text}" for s in db_meeting.transcript_segments])
             
-            model = genai.GenerativeModel('gemini-pro')
+            model = genai.GenerativeModel('gemini-1.5-flash')
             prompt = f"""
 You are an intelligent meeting assistant answering a user's question about a specific meeting.
 Use the provided meeting transcript to answer the question as accurately and helpfully as possible. 
