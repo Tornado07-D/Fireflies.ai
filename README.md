@@ -99,6 +99,65 @@ fireflies-clone/
     └── package.json          # Node dependencies
 ```
 
+## 🗄️ Database Schema & Relationships
+
+The database was meticulously designed using **SQLAlchemy** to ensure data integrity and to allow the seamless retrieval of complex meeting information in a single query. We chose a relational schema because a single meeting acts as the root entity for multiple structured data types (transcripts, action items, participants), which are best represented as one-to-many relationships.
+
+### Design Decisions:
+1. **UUIDs for Primary Keys**: Instead of auto-incrementing integers, we used UUIDs (`String`) for all primary keys. This prevents ID enumeration attacks, makes URL routing more secure (e.g., `/meeting/[uuid]`), and avoids ID collisions if we ever migrate to a distributed database or sync offline data.
+2. **Cascade Deletes**: All child relationships (`participants`, `action_items`, etc.) are configured with `cascade="all, delete-orphan"`. This means if a user deletes a `Meeting`, the database automatically cleans up all associated transcripts and action items, preventing orphaned records and saving storage space.
+3. **One-to-Many Architecture**: The schema is centralized around the `meetings` table. This allows the frontend to fetch a comprehensive `MeetingDetail` view (including transcript segments and action items) effortlessly.
+
+### Entity-Relationship Diagram
+
+```mermaid
+erDiagram
+    MEETINGS {
+        string id PK "UUID"
+        string title
+        datetime date
+        int duration "In seconds"
+        text summary
+        boolean is_favorite
+        datetime created_at
+        datetime updated_at
+    }
+
+    PARTICIPANTS {
+        string id PK "UUID"
+        string meeting_id FK
+        string name
+    }
+
+    TRANSCRIPT_SEGMENTS {
+        string id PK "UUID"
+        string meeting_id FK
+        string speaker
+        text text
+        int timestamp_seconds
+        string timestamp_label "e.g., 04:15"
+    }
+
+    ACTION_ITEMS {
+        string id PK "UUID"
+        string meeting_id FK
+        string title
+        boolean completed
+    }
+
+    TOPICS {
+        string id PK "UUID"
+        string meeting_id FK
+        string title
+        int start_timestamp
+    }
+
+    MEETINGS ||--o{ PARTICIPANTS : "has many"
+    MEETINGS ||--o{ TRANSCRIPT_SEGMENTS : "has many"
+    MEETINGS ||--o{ ACTION_ITEMS : "has many"
+    MEETINGS ||--o{ TOPICS : "has many"
+```
+
 ## 🚀 Getting Started
 
 Follow these instructions to get a copy of the project up and running on your local machine for development and testing purposes.
