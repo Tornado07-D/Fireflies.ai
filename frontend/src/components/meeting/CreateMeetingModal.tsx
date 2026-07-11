@@ -99,8 +99,8 @@ export default function CreateMeetingModal({ onClose }: Props) {
               </div>
 
               <div className="space-y-3 w-64">
-                <StatusRow active={status === "transcribing" || status === "extracting" || status === "summarizing" || status === "success"} done={status !== "transcribing" && status !== "idle"} text="Parsing Transcript" />
-                <StatusRow active={status === "extracting" || status === "summarizing" || status === "success"} done={status !== "extracting" && status !== "transcribing" && status !== "idle"} text="Extracting Action Items" />
+                <StatusRow active={status === "transcribing" || status === "extracting" || status === "summarizing" || status === "success"} done={status !== "transcribing"} text="Parsing Transcript" />
+                <StatusRow active={status === "extracting" || status === "summarizing" || status === "success"} done={status !== "extracting" && status !== "transcribing"} text="Extracting Action Items" />
                 <StatusRow active={status === "summarizing" || status === "success"} done={status === "success"} text="Generating Executive Summary" />
               </div>
             </div>
